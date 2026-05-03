@@ -1,0 +1,27 @@
+# 核心PDF处理
+PyPDF2>=3.0.0
+pdfplumber>=0.10.0
+pymupdf>=1.23.0
+pdfminer.six>=20221105
+
+# 文本处理
+langchain>=0.0.340
+openai>=1.3.0
+tiktoken>=0.5.0
+nltk>=3.8.0
+spacy>=3.6.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# 数据序列化
+pandas>=2.0.0
+numpy>=1.24.0
+pyyaml>=6.0
+
+# 进度显示
+tqdm>=4.65.0
+colorama>=0.4.0
+
+# 其他工具
+python-dotenv>=1.0.0
+chardet>=5.1.0

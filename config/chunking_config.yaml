@@ -1,0 +1,75 @@
+# 文本分割配置
+chunking:
+  # 基础分割策略
+  basic_strategy:
+    chunk_size: 500
+    chunk_overlap: 100
+    separators: ["\n\n", "\n", ". ", " ", ""]
+
+  # 语义感知分割
+  semantic_strategy:
+    model_name: "all-MiniLM-L6-v2"
+    threshold: 0.5
+    min_chunk_size: 200
+    max_chunk_size: 800
+
+  # 层次分割策略
+  hierarchical_strategy:
+    levels:
+      document: 2000
+      section: 800
+      paragraph: 400
+      sentence: 200
+
+  # 按章节分割
+  section_strategy:
+    section_patterns:
+      abstract: ["Abstract", "ABSTRACT"]
+      introduction: ["Introduction", "1. Introduction"]
+      related: ["Related Work", "Background", "Literature Review"]
+      methodology: ["Methodology", "Method", "Approach", "3. Method"]
+      experiment: ["Experiment", "Evaluation", "Results", "4. Experiment"]
+      conclusion: ["Conclusion", "Discussion", "Future Work", "5. Conclusion"]
+      references: ["References", "Bibliography"]
+    min_section_length: 50
+
+# PDF解析配置
+pdf_processing:
+  extractor: "pymupdf"  # 可选: "pdfplumber", "pypdf"
+  extract_images: false
+  extract_tables: false
+  extract_formulas: true
+  language: "english"
+
+# 元数据提取配置
+metadata:
+  fields_to_extract:
+    - title
+    - authors
+    - year
+    - venue
+    - abstract
+    - keywords
+    - doi
+    - citations
+    - pages
+
+  # 网络安全特定字段
+  security_fields:
+    vulnerability_types: ["memory", "web", "binary", "cryptography", "network"]
+    techniques: ["fuzzing", "static analysis", "dynamic analysis", "symbolic execution", "taint analysis"]
+    tools: ["AFL", "KLEE", "Angr", "Soot", "Wireshark"]
+
+# 输出配置
+output:
+  format: "jsonl"  # 可选: "json", "parquet"
+  save_intermediate: true
+  compression: "gzip"
+  encoding: "utf-8"
+
+  chunk_fields:
+    - chunk_id
+    - content
+    - metadata
+    - embeddings
+    - relationships
